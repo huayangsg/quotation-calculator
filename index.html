@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hua Yang quotation calculator: all-in price, trade-in, loan limits, instalment and PDF quote for used cars in Singapore.">
+<meta name="theme-color" content="#E31B23">
+<title>Hua Yang · Quotation Calculator</title>
+<meta name="claude:search" content="A used-car quotation calculator for a Singapore dealer. Enter the car price, OMV, ARF, trade-in and fees to get MAS loan limits, monthly instalment, EIR, PARF and a branded quote to copy to WhatsApp or save as PDF. Red and white layout with input cards, a tenure comparison table and a quotation summary.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E31B23;--ink:#222732;--muted:#5F6675;--card:#F1F2F5;--line:#C9CDD5;--soft:#FBE2E3;--ok:#1F8A4C}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.4}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:16px;margin-bottom:20px}
+header img{height:30px;display:block;margin-bottom:12px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px 18px 16px}
+.card.white{background:#fff;border:1.5px solid var(--line)}
+.card.red{background:#fff;border:1.5px solid var(--red)}
+.card h2{font-size:18px;font-weight:700;margin:0 0 2px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2 small{font-size:12px;font-weight:400;color:var(--muted)}
+.lbl{color:var(--red);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:10px}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+label{display:block;font-size:12.5px;color:var(--ink)}
+label span.h{color:var(--muted);font-size:11px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);margin-top:4px}
+input:focus,select:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:transparent}
+input:disabled,select:disabled{background:#eceef2;color:var(--muted)}
+.money{position:relative}
+.money:before{content:"$";position:absolute;left:10px;top:13px;color:var(--muted)}
+.money input{padding-left:20px}
+.pct{position:relative}.pct:after{content:"%";position:absolute;right:10px;top:13px;color:var(--muted)}
+.calcout{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e1e3e8;font-size:13.5px}
+.calcout:last-child{border-bottom:0}
+.calcout b{font-variant-numeric:tabular-nums;text-align:right}
+.inc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px}
+.inc label{display:flex;gap:6px;align-items:center;font-size:13px}
+.inc input{width:auto;margin:0;accent-color:var(--red)}
+.fees .f{display:grid;grid-template-columns:1.4fr 1fr 28px;gap:8px;align-items:end;margin-top:8px}
+.fees .f input{margin-top:0}
+.x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:6px 0}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:8px;margin-top:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.warn{background:var(--soft);color:#9a1218;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.warn.soft{background:#FFF6D6;color:#7a5a00}
+.note{color:var(--muted);font-size:11.5px;margin-top:8px}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.big>div{background:#fff;border-radius:12px;padding:12px}
+.big .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.big .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.big .v.red{color:var(--red)}
+.big .s{font-size:11px;color:var(--muted);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:right;font-weight:600;padding:6px 4px;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:7px 4px;border-bottom:1px solid #e1e3e8}
+tr.sel td{background:var(--soft);font-weight:700}
+tr.off td{color:#b5b8bf}
+tr.click{cursor:pointer}
+.quote{margin-top:16px}
+.qline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e1e3e8;font-variant-numeric:tabular-nums}
+.qline.minus b{color:var(--ok)}
+.qline.total{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:17px;padding-top:10px}
+.qline.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+#copied{color:var(--ok);font-weight:600;font-size:13px}
+pre#wa{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:12.5px;margin-top:12px;display:none}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer b{color:var(--red)}
+.scm{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+.scm textarea{flex:1;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;resize:vertical;min-height:42px;color:var(--ink)}
+.scm textarea:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:transparent}
+#scmMsg{font-size:12.5px;margin-top:8px}
+#scmMsg.err{color:#9a1218}
+#scmMsg.ok{color:var(--ok)}
+#scmMsg a{color:var(--red)}
+input.filled{background:#FFF6D6}
+@media (max-width:900px){.big{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+@media (max-width:480px){.row,.row.three{grid-template-columns:1fr 1fr}.big{grid-template-columns:1fr}.scm{flex-direction:column}}
+</style>
+
+<style>
+#sheetHost{position:fixed;left:-12000px;top:0;z-index:-1}
+#printHost{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body>*:not(#printHost){display:none!important}
+  #printHost{display:block}
+  .sheet{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.sheet{width:794px;height:1123px;background:#fff;color:#222732;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;font-size:12.5px;line-height:1.45}
+.sheet .bar{height:10px;background:#E31B23}
+.sheet .in{padding:34px 48px 0}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.sheet .hd img{height:30px}
+.sheet .co{font-size:10.5px;color:#5F6675;margin-top:8px;line-height:1.5}
+.sheet .ttl{text-align:right}
+.sheet .ttl h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.05}
+.sheet .ttl .meta{font-size:11px;color:#5F6675;margin-top:8px;line-height:1.6}
+.sheet .ttl .meta b{color:#222732}
+.sheet .rule{height:2px;background:#222732;margin:22px 0 18px}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sheet .box{background:#F1F2F5;border-radius:12px;padding:14px 16px}
+.sheet .lb{color:#E31B23;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sheet .kv{display:flex;justify-content:space-between;padding:3px 0;font-size:12px}
+.sheet .kv span{color:#5F6675}
+.sheet .kv b{font-weight:600;text-align:right}
+.sheet .big{font-size:15px;font-weight:800;margin-bottom:2px;display:block}
+.sheet table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+.sheet th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#5F6675;text-align:left;padding:0 0 8px;border-bottom:2px solid #222732;font-weight:700}
+.sheet th:not(:first-child),.sheet td:not(:first-child){text-align:right}
+.sheet td{padding:10px 0;border-bottom:1px solid #E1E3E8;font-size:13px}
+.sheet td.g{color:#1F8A4C}
+.sheet tr.tot td{border-bottom:0;border-top:2px solid #222732;font-weight:800;font-size:16px;padding-top:12px}
+.sheet tr.sub td{color:#5F6675;font-size:12px}
+.sheet .tiles{display:grid;gap:12px;margin-top:18px}
+.sheet .tile{border-radius:12px;padding:12px 14px;background:#F1F2F5}
+.sheet .tile.r{background:#E31B23;color:#fff}
+.sheet .tile .k{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.sheet .tile .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:3px}
+.sheet .tile .s{font-size:10px;opacity:.8;margin-top:1px}
+.sheet .inc{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;font-size:12px;margin-top:2px}
+.sheet .inc div:before{content:"✓";color:#E31B23;font-weight:800;margin-right:7px}
+.sheet .terms{font-size:10px;color:#5F6675;margin-top:14px;line-height:1.55}
+.sheet .sig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;position:absolute;left:48px;right:48px;bottom:92px}
+.sheet .sig div{border-top:1px solid #222732;padding-top:6px;font-size:10px;color:#5F6675}
+.sheet .sig b{display:block;color:#222732;font-size:12px;margin-bottom:2px;min-height:16px}
+.sheet .ft{position:absolute;left:0;right:0;bottom:0;background:#222732;color:#fff;padding:16px 48px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px}
+.sheet .ft .sl{font-weight:800;font-size:12.5px}
+.sheet .ft .sl span{color:#E31B23}
+.sheet .ft .r{text-align:right;opacity:.85;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <img id="logo" src="logo.png" alt="Hua Yang">
+    <h1>Quotation Calculator</h1>
+    <div class="sub">One quote per customer. All-in price, trade-in, loan, monthly cost.</div>
+  </div>
+  <div class="actions" style="justify-content:flex-end">
+    <button class="btn" id="example">Load example</button>
+    <button class="btn" id="reset">New quote</button>
+  </div>
+</header>
+
+<section class="card white" id="scmCard" style="margin-bottom:16px">
+  <h2>Fill from sgcarmart <small id="scmHint">open the listing, select all, copy, and paste the page text here</small></h2>
+  <div class="scm">
+    <textarea id="scmIn" rows="2" placeholder="Paste the sgcarmart listing page text"></textarea>
+    <button class="btn primary" id="scmGo">Fill in</button>
+  </div>
+  <div id="scmMsg" class="note"></div>
+</section>
+
+<div class="grid">
+  <!-- CAR -->
+  <section class="card">
+    <h2>Car <small>from the Car Sheet</small></h2>
+    <div class="row">
+      <label>Make &amp; model<input id="model" placeholder="e.g. Honda Vezel Hybrid 1.5X"></label>
+      <label>Plate<input id="plate" placeholder="e.g. SLD4209B"></label>
+      <label>Customer name<input id="cust" placeholder="Customer"></label>
+      <label>Registration date<input id="reg" type="date"></label>
+      <label>OMV <span class="h">(sets max loan)</span><div class="money"><input id="omv" type="number" min="0" inputmode="decimal"></div></label>
+      <label>ARF <span class="h">(from LTA / log card)</span><div class="money"><input id="arf" type="number" min="0" inputmode="decimal"></div></label>
+    </div>
+    <div class="inc" style="margin-top:10px">
+      <label><input type="checkbox" id="renewed">COE renewed (no PARF)</label>
+      <label><input type="checkbox" id="usedimp">Imported as used (parallel import)</label>
+    </div>
+    <div class="row" id="renewRow" style="display:none"><label>New COE expiry<input id="coeexp" type="date"></label></div>
+    <div class="row" id="usedRow" style="display:none"><label>First registered overseas <span class="h">(for loan OMV)</span><input id="ovreg" type="date"></label></div>
+    <div class="row" id="parfRow">
+      <label>PARF rules<select id="parfsch">
+        <option value="auto">Auto (from registration date)</option>
+        <option value="old">Before Budget 2026 (75% → 50%, cap $60k)</option>
+        <option value="new">Budget 2026 (30% → 5%, cap $30k)</option>
+      </select></label>
+    </div>
+    <div class="lbl">Price</div>
+    <div class="row">
+      <label>Selling price (all-in)<div class="money"><input id="price" type="number" min="0" inputmode="decimal"></div></label>
+      <label>Discount <span class="h">(Matt only)</span><div class="money"><input id="disc" type="number" min="0" inputmode="decimal"></div></label>
+    </div>
+    <div style="margin-top:10px">
+      <div class="calcout"><span>Car age</span><b id="o_age">—</b></div>
+      <div class="calcout"><span>COE expiry</span><b id="o_exp">—</b></div>
+      <div class="calcout"><span>COE left</span><b id="o_coe">—</b></div>
+      <div class="calcout"><span>PARF if scrapped today</span><b id="o_parfnow">—</b></div>
+      <div class="calcout"><span>PARF at COE end</span><b id="o_parfend">—</b></div>
+      <div class="calcout"><span>Depreciation per year</span><b id="o_dep">—</b></div>
+      <div class="calcout"><span>OMV for loan limit <span style="color:var(--muted);font-size:11px">(MAS, age-adjusted)</span></span><b id="o_lomv">—</b></div>
+    </div>
+    <div id="cwarn"></div>
+    <div class="lbl">Included free</div>
+    <div class="inc" id="incs">
+      <label><input type="checkbox" checked data-inc="Independent STA inspection">STA inspection</label>
+      <label><input type="checkbox" checked data-inc="6-month engine &amp; gearbox warranty">6-month engine &amp; gearbox warranty</label>
+      <label><input type="checkbox" checked data-inc="Serviced before handover">Serviced before handover</label>
+      <label><input type="checkbox" checked data-inc="Free soundproofing">Free soundproofing</label>
+      <label><input type="checkbox" checked data-inc="Drive Kit">Drive Kit</label>
+      <label><input type="checkbox" data-inc="Door-to-Door viewing &amp; delivery">Door-to-Door</label>
+    </div>
+  </section>
+
+  <!-- TRADE-IN + FEES -->
+  <section class="card">
+    <h2>Trade-in <small>optional</small></h2>
+    <div class="row">
+      <label>Trade-in value<div class="money"><input id="tiv" type="number" min="0" inputmode="decimal"></div></label>
+      <label>Outstanding loan on it<div class="money"><input id="tol" type="number" min="0" inputmode="decimal"></div></label>
+    </div>
+    <div style="margin-top:8px"><div class="calcout"><span>Net trade-in</span><b id="o_ti">—</b></div></div>
+
+    <div class="lbl" style="margin-top:18px">Running costs</div>
+    <div class="row">
+      <label>Insurance premium / year<div class="money"><input id="ins" type="number" min="0" inputmode="decimal"></div></label>
+      <label>Road tax / year<div class="money"><input id="rtax" type="number" min="0" inputmode="decimal"></div></label>
+    </div>
+    <div class="inc" style="margin-top:8px">
+      <label><input type="checkbox" id="insUp">Add 1st-year insurance to upfront payment</label>
+    </div>
+
+    <div class="lbl" style="margin-top:18px">Fees &amp; add-ons <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400">(paid upfront)</span></div>
+    <div class="fees" id="fees"></div>
+    <button class="btn small" id="addfee">+ Add line</button>
+  </section>
+</div>
+
+<!-- FINANCE -->
+<section class="card white" style="margin-top:16px">
+  <h2>Financing <small>loan limits applied automatically</small></h2>
+  <div class="row three">
+    <label>Financing<select id="ftype"><option>Bank loan</option><option>In-house</option><option>Cash (no loan)</option></select></label>
+    <label>Interest rate (flat, p.a.)<div class="pct"><input id="rate" type="number" step="0.01" min="0" inputmode="decimal" placeholder="today's rate"></div></label>
+    <label>Tenure (months) <span class="h" id="o_tenyrs"></span><input id="ten" type="number" min="1" max="84" step="1" inputmode="numeric"></label>
+    <label>Loan amount<div class="money"><input id="loan" type="number" min="0" inputmode="decimal"></div></label>
+    <label class="loanonly">Downpayment <span class="h" id="o_dpamt"></span><div class="pct"><input id="dp" type="number" step="1" min="0" max="100" inputmode="decimal" placeholder="e.g. 30"></div></label>
+    <label>Max loan allowed<input id="maxloan" disabled></label>
+    <label class="loanonly">EIR from bank <span class="h">(optional, overrides estimate)</span><div class="pct"><input id="eirIn" type="number" step="0.01" min="0" inputmode="decimal" placeholder="estimate shown below"></div></label>
+    <label class="cashonly" style="display:none">Loss of finance<div class="pct"><input id="lof" type="number" step="0.1" min="0" inputmode="decimal"></div></label>
+    <label class="cashonly" style="display:none">Charged on<select id="lofbase"><option value="loan">Max loan amount</option><option value="price">Selling price</option></select></label>
+    <label>&nbsp;<button class="btn" id="usemax" style="width:100%;margin-top:4px">Use max loan</button></label>
+  </div>
+  <div id="fwarn"></div>
+  <div class="big">
+    <div><div class="k">Monthly instalment</div><div class="v red" id="o_inst">—</div></div>
+    <div><div class="k" id="o_eirk">EIR</div><div class="v" id="o_eir">—</div></div>
+    <div><div class="k">Total interest</div><div class="v" id="o_int">—</div></div>
+    <div><div class="k">All-in per month</div><div class="v" id="o_allm">—</div><div class="s">instalment + insurance + road tax</div></div>
+  </div>
+  <div class="lbl">Compare tenures <span style="color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400">(tap a row to pick)</span></div>
+  <table><thead><tr><th>Tenure</th><th>Monthly</th><th>EIR</th><th>Total interest</th></tr></thead><tbody id="tbl"></tbody></table>
+  <div class="note">Loan limits (MAS): max 70% of price if the loan OMV is $20,000 or less, 60% if more. For used cars MAS reduces the OMV by the car's age (full months ÷ 120), so many used cars get 70%. Max 7 years, and not past COE expiry. Default tenure is COE left minus 1 month. EIR is estimated unless you enter the bank's EIR. Rates and approval are always subject to the bank.</div>
+</section>
+
+<!-- QUOTE -->
+<section class="card red quote">
+  <h2>Quotation <small id="qdate"></small></h2>
+  <div id="qlines"></div>
+  <div class="big" style="margin-top:14px;grid-template-columns:repeat(3,1fr)">
+    <div style="background:var(--card)"><div class="k">Pay upfront</div><div class="v" id="o_up">—</div></div>
+    <div style="background:var(--card)"><div class="k">Monthly instalment</div><div class="v red" id="o_inst2">—</div></div>
+    <div style="background:var(--card)"><div class="k">All-in per month</div><div class="v" id="o_allm2">—</div></div>
+  </div>
+  <div class="lbl">Details</div>
+  <div class="row three">
+    <label>Prepared by <span class="h">(remembered)</span><input id="prep" placeholder="Elvy / sales"></label>
+    <label>Valid until<input id="valid" type="date"></label>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="copy" disabled>Copy for WhatsApp</button>
+    <button class="btn" id="preview">Show text</button>
+    <button class="btn" id="pdf" disabled>Download PDF</button>
+    <button class="btn" id="print" disabled>Print</button>
+    <span id="copied"></span>
+  </div>
+  <pre id="wa"></pre>
+  <div class="note">Bank financing arranged for you. Indicative quote, subject to bank / finance approval. Never quote "$0 down".</div>
+</section>
+
+<footer><span><b>Honest deal. Right car. Since 1984.</b> &nbsp;100,000+ cars later, nothing's changed.</span><span>#04-22 Carros Centre · WhatsApp +65 8265 8141</span></footer>
+</div>
+<div id="printHost"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+const has=id=>$(id).value!=='';
+const fmt=(n,d=0)=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-SG',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=n=>isFinite(n)?n.toFixed(2)+'%':'—';
+let loanTouched=false,tenTouched=false;
+
+// ---- small storage helpers (remember "Prepared by" and last rate) ----
+const store={get(k){try{return localStorage.getItem('hy.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('hy.'+k,v)}catch(e){}}};
+
+const yrsTxt=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+' yr'+(y>1?'s':''):'')+(y&&r?' ':'')+(r?r+' mth'+(r>1?'s':''):'')};
+
+// ---- fee rows ----
+const defaultFees=['Transfer fee','Loan admin / processing fee','Extended warranty'];
+function addFee(name='',amt=''){
+  const d=document.createElement('div');d.className='f';
+  d.innerHTML='<input placeholder="Item" class="fn"><div class="money"><input type="number" min="0" inputmode="decimal" class="fa"></div><button class="x" title="Remove">×</button>';
+  d.querySelector('.fn').value=name;d.querySelector('.fa').value=amt;
+  d.querySelector('.x').onclick=()=>{d.remove();calc()};
+  d.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+  $('fees').appendChild(d);
+}
+function fees(){return [...document.querySelectorAll('#fees .f')].map(f=>({n:f.querySelector('.fn').value.trim()||'Fee',a:parseFloat(f.querySelector('.fa').value)||0})).filter(f=>f.a>0)}
+
+// ---- finance maths ----
+function instalment(P,flat,m){return P*(1+flat/100*m/12)/m}
+function eir(P,M,m){ // effective annual rate from level payments (Newton's method)
+  if(P<=0||M*m<=P) return 0;
+  let r=0.005;for(let i=0;i<100;i++){const f=P*r/(1-Math.pow(1+r,-m))-M;const d=(P*(1-Math.pow(1+r,-m))-P*r*m*Math.pow(1+r,-m-1))/Math.pow(1-Math.pow(1+r,-m),2);const nr=r-f/d;if(Math.abs(nr-r)<1e-12){r=nr;break}r=nr}
+  return r*1200;
+}
+
+// ---- dates ----
+function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function pdate(v){const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}
+function iso(d){const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function addYears(d,y){const x=new Date(d);x.setFullYear(x.getFullYear()+y);return x}
+function ymd(a,b){ // years, months, days from a to b
+  if(b<=a) return {y:0,m:0,d:0,days:0};
+  let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
+  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  return {y,m,d,days:Math.round((b-a)/864e5)};
+}
+const fullMonths=(a,b)=>{const r=ymd(a,b);return r.y*12+r.m};
+const sd=d=>d.toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'});
+
+function coeExpiry(){
+  if($('renewed').checked) return has('coeexp')?pdate($('coeexp').value):null;
+  if(!has('reg'))return null;const x=addYears(pdate($('reg').value),10);x.setDate(x.getDate()-1);return x;
+}
+function coeMonths(){const e=coeExpiry();if(!e)return null;return fullMonths(today(),e)}
+
+// ---- PARF (LTA) ----
+// Before Budget 2026: 75/70/65/60/55/50% of ARF by age at deregistration; cap $60,000 for cars registered from Feb 2023.
+// Budget 2026 (COE from 2nd Feb 2026 bidding onwards): 30/25/20/15/10/5%, cap $30,000.
+const BUDGET26=new Date(2026,1,20), BUDGET26_GREY_END=new Date(2026,8,1);
+function parfNew(){
+  const s=$('parfsch').value;if(s!=='auto')return s==='new';
+  return has('reg')&&pdate($('reg').value)>=BUDGET26;
+}
+function parfPct(ageYears){
+  const t=[[5,.75],[6,.70],[7,.65],[8,.60],[9,.55],[10,.50]];
+  for(const [lim,p] of t){if(ageYears<=lim&&!(lim===10&&ageYears>=10)) return parfNew()?Math.max(0,Math.round(p*100-45)/100):p}
+  return 0;
+}
+function parfVal(ageYears){
+  if($('renewed').checked||!has('arf')||!has('reg'))return null;
+  let v=num('arf')*parfPct(ageYears);const reg=pdate($('reg').value);
+  if(parfNew())v=Math.min(v,30000);else if(reg>=new Date(2023,1,1))v=Math.min(v,60000);
+  return Math.floor(v);
+}
+
+// ---- MAS loan OMV (age-adjusted for used cars) ----
+function loanOmv(){
+  if(!has('omv'))return null;const omv=num('omv'),T=today();
+  if(!has('reg'))return {v:omv,adj:false};
+  const sgReg=pdate($('reg').value);
+  if($('usedimp').checked&&has('ovreg')){
+    const ov=pdate($('ovreg').value);const A1=fullMonths(ov,T),A2=fullMonths(ov,sgReg);
+    if(A2>=120)return {v:0,adj:true};
+    return {v:Math.max(0,omv-(A1-A2)*omv/(120-A2)),adj:true};
+  }
+  const age=fullMonths(sgReg,T);
+  return {v:Math.max(0,omv-age/120*omv),adj:age>0};
+}
+
+function calc(){
+  const price=num('price'),disc=num('disc'),net=price-disc;
+  const cm=coeMonths();
+  $('renewRow').style.display=$('renewed').checked?'grid':'none';
+  $('usedRow').style.display=$('usedimp').checked?'grid':'none';
+  $('parfRow').style.display=$('renewed').checked?'none':'grid';
+  const exp=coeExpiry(),T=today();
+  let ageY=null;
+  if(has('reg')){const a=ymd(pdate($('reg').value),T);ageY=(T-pdate($('reg').value))/(365.25*864e5);$('o_age').textContent=a.y+' yrs '+a.m+' mths '+a.d+' days'}else $('o_age').textContent='—';
+  if(exp){const r=ymd(T,exp);$('o_exp').textContent=sd(exp);$('o_coe').textContent=r.y+' yrs '+r.m+' mths '+r.d+' days · '+r.days.toLocaleString()+' days'}
+  else{$('o_exp').textContent=$('renewed').checked?'Enter new COE expiry':'—';$('o_coe').textContent='—'}
+  const pNow=ageY===null?null:parfVal(ageY), pEnd=ageY===null?null:parfVal(9.99);
+  $('o_parfnow').textContent=$('renewed').checked?'None (COE renewed)':pNow===null?'—':fmt(pNow)+' ('+Math.round(parfPct(ageY)*100)+'% of ARF)';
+  $('o_parfend').textContent=$('renewed').checked?'None (COE renewed)':pEnd===null?'—':fmt(pEnd)+' ('+Math.round(parfPct(9.99)*100)+'% of ARF)';
+  const yrsLeft=exp?(exp-T)/(365.25*864e5):0;
+  $('o_dep').textContent=(exp&&price&&yrsLeft>0&&($('renewed').checked||has('arf')))?fmt((net-(pEnd||0))/yrsLeft)+' / yr':'—';
+  // car warnings
+  const cw=[];
+  if(!$('renewed').checked&&$('parfsch').value==='auto'&&has('reg')){const r=pdate($('reg').value);if(r>=new Date(2026,1,13)&&r<BUDGET26_GREY_END)cw.push('Registered around Budget 2026: PARF rules depend on which COE bidding the COE came from. Check and set "PARF rules" if needed.')}
+  if($('usedimp').checked&&!has('ovreg'))cw.push('Enter the overseas first-registration date to get the correct loan OMV.');
+  $('cwarn').innerHTML=cw.map(x=>'<div class="warn soft">'+x+'</div>').join('');
+  // trade-in
+  const ti=num('tiv')-num('tol');
+  $('o_ti').textContent=(has('tiv')||has('tol'))?fmt(ti):'—';
+  // max loan
+  const cash=$('ftype').value.startsWith('Cash');
+  const lo=loanOmv();
+  const ltv=lo&&lo.v>20000?0.6:0.7;
+  $('o_lomv').textContent=lo?fmt(Math.round(lo.v))+(lo.adj?' (from '+fmt(num('omv'))+')':'')+' → '+(ltv*100)+'%':'—';
+  const maxLoan=lo&&net>0?Math.floor(net*ltv):null;
+  $('maxloan').value=maxLoan===null?'Enter OMV + price':fmt(maxLoan)+' ('+(ltv*100)+'%)'+(cash?' · for reference':'');
+  if(!cash&&has('dp')&&net>0) $('loan').value=Math.max(0,Math.floor(net*(1-num('dp')/100)));
+  else if(!loanTouched&&maxLoan!==null&&!cash) $('loan').value=maxLoan;
+  document.querySelectorAll('.cashonly').forEach(e=>e.style.display=cash?'block':'none');document.querySelectorAll('.loanonly').forEach(e=>e.style.display=cash?'none':'block');
+  ['loan','rate','ten','usemax','eirIn','dp'].forEach(i=>$(i).disabled=cash);
+  const lofBase=$('lofbase').value==='price'?net:(maxLoan===null?net:maxLoan);
+  const lof=cash&&num('lof')>0?Math.round(lofBase*num('lof')/100):0;
+  const loan=cash?0:num('loan');
+  $('o_dpamt').textContent=(!cash&&net>0&&has('loan'))?'('+fmt(net-loan)+' · '+Math.round((net-loan)/net*100)+'%)':'';
+  // tenure: Hua Yang rule = COE left minus 1 month, max 84
+  const maxTen=cm===null?84:Math.min(84,cm-1);
+  if(!tenTouched&&cm!==null&&maxTen>=1) $('ten').value=maxTen;
+  let ten=Math.round(num('ten'));if(ten<1)ten=0;
+  $('o_tenyrs').textContent=ten?'('+yrsTxt(ten)+')':'';
+  const rate=num('rate');
+  // finance warnings
+  const w=[];let block=false;
+  if(!cash){
+    if(cm!==null&&ten>cm) {w.push('Tenure runs past COE expiry ('+cm+' months left). Pick a shorter tenure.');block=true}
+    else if(cm!==null&&ten===cm) w.push('House rule: tenure is COE left minus 1 month ('+(cm-1)+' months).');
+    if(ten>84) {w.push('Maximum car loan tenure is 84 months (7 years).');block=true}
+    if(loan>0&&!ten) {w.push('Enter the tenure in months.');block=true}
+    if(maxLoan!==null&&loan>maxLoan) {w.push('Loan is above the MAS limit of '+fmt(maxLoan)+'.');block=true}
+    if(loan>0&&!has('rate')) w.push('Enter today\'s interest rate to see the instalment.');
+    if($('ftype').value==='In-house') w.push('In-house loan: discuss in person only. Do not put in ads.');
+  }
+  if(cash&&!has('lof')) w.push('Cash buyer: enter the loss of finance % (0 if none).');
+  $('fwarn').innerHTML=w.map(x=>'<div class="warn">'+x+'</div>').join('');
+  // instalment
+  const ok=loan>0&&has('rate')&&ten>0;
+  const M=ok?Math.ceil(instalment(loan,rate,ten)):0;
+  const Eest=ok?eir(loan,instalment(loan,rate,ten),ten):NaN;
+  const eirBank=!cash&&has('eirIn');
+  const E=eirBank?num('eirIn'):Eest;
+  $('o_eirk').textContent=eirBank?'EIR (from bank)':'EIR (estimate)';
+  if(eirBank&&ok&&Math.abs(E-Eest)>0.5){const x=document.createElement('div');x.className='warn';x.textContent='Bank EIR ('+pct(E)+') is far from the estimate ('+pct(Eest)+'). Double-check the rate, tenure and EIR.';$('fwarn').appendChild(x)}
+  const runM=Math.round((num('ins')+num('rtax'))/12);
+  const allM=(cash?0:(ok?M:0))+runM;
+  const showAll=(ok||cash)&&runM>0;
+  $('o_inst').textContent=$('o_inst2').textContent=cash?'Cash':ok?fmt(M)+'/mth':'—';
+  $('o_allm').textContent=$('o_allm2').textContent=showAll?fmt(allM)+'/mth':'—';
+  $('o_eir').textContent=(ok||eirBank)&&isFinite(E)?pct(E):'—';
+  $('o_int').textContent=ok?fmt(loan*rate/100*ten/12):'—';
+  // tenure table
+  let t='';
+  const ms=[12,24,36,48,60,72,84];if(ten&&!ms.includes(ten)&&ten<=84){ms.push(ten);ms.sort((a,b)=>a-b)}
+  for(const m of ms){
+    const off=cm!==null&&m>cm;
+    if(!ok){t+='<tr class="'+(off?'off':'')+'"><td>'+yrsTxt(m)+'</td><td>—</td><td>—</td><td>—</td></tr>';continue}
+    const mm=Math.ceil(instalment(loan,rate,m));
+    t+='<tr class="click '+(m===ten?'sel ':'')+(off?'off':'')+'" data-m="'+m+'"><td>'+yrsTxt(m)+' ('+m+')'+(off?' · past COE':'')+'</td><td>'+fmt(mm)+'</td><td>'+(m===ten&&eirBank?pct(E)+' bank':pct(eir(loan,instalment(loan,rate,m),m)))+'</td><td>'+fmt(loan*rate/100*m/12)+'</td></tr>';
+  }
+  $('tbl').innerHTML=t;
+  document.querySelectorAll('#tbl tr.click').forEach(r=>r.onclick=()=>{$('ten').value=r.dataset.m;tenTouched=true;calc()});
+  // quote lines
+  const F=fees();const insUp=$('insUp').checked&&num('ins')>0;
+  const L=[];
+  if(price) L.push(['Selling price (all-in)',price]);
+  if(disc) L.push(['Discount',-disc,'minus']);
+  if(lof) L.push(['Loss of finance ('+num('lof')+'% of '+($('lofbase').value==='price'||maxLoan===null?'price':'max loan '+fmt(maxLoan))+')',lof]);
+  if(has('tiv')||has('tol')) L.push(['Trade-in (net of outstanding loan)',-ti,ti>=0?'minus':'']);
+  F.forEach(f=>L.push([f.n,f.a]));
+  if(insUp) L.push(['Insurance, 1st year',num('ins')]);
+  const total=net+lof-ti+F.reduce((s,f)=>s+f.a,0)+(insUp?num('ins'):0);
+  let h=L.map(l=>'<div class="qline '+(l[2]||'')+'"><span>'+esc(l[0])+'</span><b>'+fmt(l[1])+'</b></div>').join('');
+  if(L.length) h+='<div class="qline total"><span>Total</span><b>'+fmt(total)+'</b></div>';
+  if(loan>0) h+='<div class="qline sub"><span>Less: loan'+(ok?' ('+ten+' mths @ '+rate.toFixed(2)+'% flat, EIR '+pct(E)+')':'')+'</span><b>'+fmt(-loan)+'</b></div>';
+  if(L.length&&notInc()) h+='<div class="qline sub"><span>'+esc(notInc())+'</span><b></b></div>';
+  $('qlines').innerHTML=h||'<div class="note">Fill in the car price to start.</div>';
+  const up=total-loan;
+  $('o_up').textContent=L.length?fmt(up):'—';
+  const can=!!price&&!block;
+  ['copy','pdf','print'].forEach(i=>{$(i).disabled=!can;$(i).title=block?'Fix the red warnings first':''});
+  $('qdate').textContent=sd(new Date());
+  window.__q={eirBank,lof,price,disc,ti,showTi:has('tiv')||has('tol'),F,insUp,total,loan,ok,M,E,rate,ten,up,cash,allM,showAll};
+  if($('wa').style.display==='block') $('wa').textContent=waText();
+}
+function notInc(){const p=[];if(num('ins')&&!$('insUp').checked)p.push('insurance '+fmt(num('ins'))+'/yr');if(num('rtax'))p.push('road tax '+fmt(num('rtax'))+'/yr');return p.length?'Not included in all-in price: '+p.join(', '):''}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function incList(){return [...document.querySelectorAll('#incs input:checked')].map(i=>i.dataset.inc)}
+function waText(){
+  const q=window.__q;const incs=incList();
+  const vd=has('valid')?sd(pdate($('valid').value)):'';
+  let t='*Hua Yang Credit · Quotation*\n';
+  if($('cust').value.trim()) t+='For: '+$('cust').value.trim()+'\n';
+  t+=($('model').value.trim()||'Car')+($('plate').value.trim()?' ('+$('plate').value.trim()+')':'')+'\n\n';
+  t+='Selling price (all-in): '+fmt(q.price)+'\n';
+  if(q.disc) t+='Discount: -'+fmt(q.disc)+'\n';
+  if(q.lof) t+='Loss of finance (cash purchase): '+fmt(q.lof)+'\n';
+  if(q.showTi) t+='Trade-in (net): -'+fmt(q.ti)+'\n';
+  q.F.forEach(f=>t+=f.n+': '+fmt(f.a)+'\n');
+  if(q.insUp) t+='Insurance, 1st year: '+fmt(num('ins'))+'\n';
+  t+='*Total: '+fmt(q.total)+'*\n';
+  if(!q.cash&&q.loan>0){
+    t+='\nLoan: '+fmt(q.loan)+' over '+q.ten+' months\n';
+    if(q.ok) t+='Rate: '+q.rate.toFixed(2)+'% flat p.a. (EIR '+pct(q.E)+')\n*Monthly instalment: '+fmt(q.M)+'*\n';
+    t+='Pay upfront: '+fmt(q.up)+'\n';
+  } else t+='\nPay upfront: '+fmt(q.up)+'\n';
+  if(q.showAll) t+='All-in per month (incl. insurance & road tax): '+fmt(q.allM)+'\n';
+  if(notInc()) t+=notInc()+'\n';
+  if(incs.length) t+='\nIncluded:\n'+incs.map(i=>'✅ '+i).join('\n')+'\n';
+  t+=q.cash?'\nCash purchase.':'\nBank financing arranged for you. Subject to bank approval.';
+  if(vd) t+=' Valid until '+vd+'.';
+  t+='\n\nHonest deal. Right car. Since 1984.\n#04-22 Carros Centre · WhatsApp +65 8265 8141';
+  return t;
+}
+$('copy').onclick=async()=>{const t=waText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste into WhatsApp.'}catch(e){$('wa').style.display='block';$('wa').textContent=t;$('copied').textContent='Select the text below and copy it.'}setTimeout(()=>$('copied').textContent='',4000)};
+$('preview').onclick=()=>{const p=$('wa');const on=p.style.display!=='block';p.style.display=on?'block':'none';p.textContent=waText();$('preview').textContent=on?'Hide text':'Show text'};
+$('loan').addEventListener('input',()=>{loanTouched=true;$('dp').value=''});
+$('dp').addEventListener('input',()=>{loanTouched=false});
+$('ten').addEventListener('input',()=>{tenTouched=true});
+$('reg').addEventListener('input',()=>{tenTouched=false});
+$('coeexp').addEventListener('input',()=>{tenTouched=false});
+$('renewed').addEventListener('change',()=>{tenTouched=false});
+$('usemax').onclick=()=>{loanTouched=false;$('dp').value='';calc()};
+$('addfee').onclick=()=>addFee();
+$('prep').addEventListener('input',()=>store.set('prep',$('prep').value));
+$('rate').addEventListener('input',()=>store.set('rate',$('rate').value));
+document.querySelectorAll('input,select').forEach(i=>{i.addEventListener('input',calc);i.addEventListener('change',calc)});
+function setValid(){const d=today();d.setDate(d.getDate()+7);$('valid').value=iso(d)}
+function reset(){
+  document.querySelectorAll('input:not([type=checkbox])').forEach(i=>{if(i.id!=='maxloan')i.value='';i.classList.remove('filled')});
+  $('fees').innerHTML='';defaultFees.forEach(f=>addFee(f));
+  $('ten').value=84;$('ftype').value='Bank loan';$('renewed').checked=false;$('usedimp').checked=false;$('parfsch').value='auto';$('lofbase').value='loan';
+  $('prep').value=store.get('prep')||'';$('rate').value=store.get('rate')||'';
+  loanTouched=false;tenTouched=false;setValid();$('wa').style.display='none';$('preview').textContent='Show text';$('scmMsg').textContent='';calc();
+}
+$('reset').onclick=reset;
+$('example').onclick=()=>{reset();
+  const d=today();d.setFullYear(d.getFullYear()-3);d.setMonth(d.getMonth()-8);
+  const v={model:'EXAMPLE · Honda Vezel Hybrid',plate:'SXX1234X',cust:'Example customer',reg:iso(d),omv:'22000',arf:'18000',price:'80000',ins:'1500',rtax:'700',rate:'2.5'};
+  for(const k in v) $(k).value=v[k];
+  calc();
+};
+
+// ---- PDF + print ----
+let __dl=null;
+if(window.claude)$('print').style.display='none'; // printing is blocked inside Claude; Download PDF works there
+(async()=>{try{__dl=await window.claude?.use?.("downloads")}catch(e){__dl=null}})();
+function loadScript(src){return new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+function h(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function renderPdf(html){
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  let host=$('sheetHost');if(!host){host=document.createElement('div');host.id='sheetHost';document.body.appendChild(host)}
+  host.innerHTML=html;
+  try{await document.fonts.ready}catch(e){}
+  await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const canvas=await html2canvas(host.firstElementChild,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  const pdf=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+  pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',0,0,210,297);
+  host.innerHTML='';
+  return pdf.output('blob');
+}
+async function savePdf(btn,html,filename,msgEl){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Making PDF…';
+  try{const blob=await renderPdf(html);
+    if(__dl){await __dl.save({filename,data:blob})}
+    else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+    msgEl.textContent='PDF saved.';
+  }catch(e){const c=e&&e.code;
+    msgEl.textContent=c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app can\'t save files. Use Print, or open the page in a browser.':c==='rate_limited'?'One moment, then try again.':'Could not make the PDF. Check your internet connection and try again, or use Print.';
+  }finally{btn.textContent=old;btn.disabled=false;setTimeout(()=>msgEl.textContent='',5000)}
+}
+function sheetHead(title,metaRows){
+  return '<div class="bar"></div><div class="in"><div class="hd"><div><img src="'+$('logo').src+'"><div class="co">Huayang Credit Pte Ltd · UEN 198404112G<br>#04-22 Carros Centre, Singapore<br>WhatsApp +65 8265 8141</div></div><div class="ttl"><h1>'+title+'</h1><div class="meta">'+metaRows.map(r=>r[0]+' <b>'+h(r[1])+'</b>').join('<br>')+'</div></div></div><div class="rule"></div>';
+}
+function sheetFoot(sigs){
+  return '</div><div class="sig">'+sigs.map(s=>'<div><b>'+h(s[1])+'</b>'+s[0]+'</div>').join('')+'</div><div class="ft"><div><div class="sl"><span>Honest deal.</span> Right car. Since 1984.</div><div style="opacity:.7;margin-top:2px">100,000+ cars later, nothing\'s changed.</div></div><div class="r">#04-22 Carros Centre<br>WhatsApp +65 8265 8141 · huayang.com.sg</div></div>';
+}
+function qno(p){const d=new Date(),z=n=>String(n).padStart(2,'0');return p+'-'+String(d.getFullYear()).slice(2)+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())}
+
+function quoteSheet(){
+  const q=window.__q,T=v=>$(v).value.trim();
+  const incs=incList();
+  const vd=T('valid')?sd(pdate(T('valid'))):'';
+  let rows='';
+  rows+='<tr><td>Selling price (all-in)</td><td>'+fmt(q.price)+'</td></tr>';
+  if(q.disc) rows+='<tr><td>Discount</td><td class="g">-'+fmt(q.disc)+'</td></tr>';
+  if(q.lof) rows+='<tr><td>Loss of finance (cash purchase)</td><td>'+fmt(q.lof)+'</td></tr>';
+  if(q.showTi) rows+='<tr><td>Trade-in (net of outstanding loan)</td><td class="g">'+fmt(-q.ti)+'</td></tr>';
+  q.F.forEach(f=>rows+='<tr><td>'+h(f.n)+'</td><td>'+fmt(f.a)+'</td></tr>');
+  if(q.insUp) rows+='<tr><td>Insurance, 1st year</td><td>'+fmt(num('ins'))+'</td></tr>';
+  rows+='<tr class="tot"><td>Total</td><td>'+fmt(q.total)+'</td></tr>';
+  if(!q.cash&&q.loan>0) rows+='<tr class="sub"><td>Less: loan</td><td>'+fmt(-q.loan)+'</td></tr>';
+  const fin=!q.cash&&q.loan>0;
+  const n=1+(fin?1:0)+(q.showAll?1:0);
+  let tiles='<div class="tiles" style="grid-template-columns:repeat('+n+',1fr)">';
+  tiles+='<div class="tile"><div class="k">Pay upfront</div><div class="v">'+fmt(q.up)+'</div></div>';
+  if(fin) tiles+='<div class="tile r"><div class="k">Monthly instalment</div><div class="v">'+(q.ok?fmt(q.M):'—')+'</div><div class="s">'+q.ten+' months'+(q.ok?' · '+q.rate.toFixed(2)+'% flat · EIR '+pct(q.E):'')+'</div></div>';
+  if(q.showAll) tiles+='<div class="tile"><div class="k">All-in per month</div><div class="v">'+fmt(q.allM)+'</div><div class="s">incl. insurance &amp; road tax</div></div>';
+  tiles+='</div>';
+  const car='<div class="box"><div class="lb">Vehicle</div><div class="big">'+h(T('model')||'—')+'</div>'+
+    '<div class="kv"><span>Plate</span><b>'+h(T('plate')||'—')+'</b></div>'+
+    '<div class="kv"><span>Registered</span><b>'+(T('reg')?sd(pdate(T('reg'))):'—')+'</b></div>'+
+    '<div class="kv"><span>COE expiry</span><b>'+h($('o_exp').textContent)+'</b></div>'+
+    '<div class="kv"><span>COE left</span><b>'+h($('o_coe').textContent.split(' · ')[0])+'</b></div></div>';
+  const cust='<div class="box"><div class="lb">Prepared for</div><div class="big">'+h(T('cust')||'—')+'</div>'+
+    '<div class="kv"><span>Payment</span><b>'+(q.cash?'Cash':h($('ftype').value))+'</b></div>'+
+    (fin?'<div class="kv"><span>Loan amount</span><b>'+fmt(q.loan)+'</b></div><div class="kv"><span>Tenure</span><b>'+q.ten+' months</b></div>':'')+
+    '<div class="kv"><span>Valid until</span><b>'+(vd||'—')+'</b></div></div>';
+  const inc=incs.length?'<div class="box" style="margin-top:18px"><div class="lb">Included with your car</div><div class="inc">'+incs.map(i=>'<div>'+h(i)+'</div>').join('')+'</div></div>':'';
+  const terms='<div class="terms">'+(q.cash?'Cash purchase. ':'Bank financing arranged for you. Loan subject to bank approval. '+(q.eirBank?'EIR as advised by the bank. ':'EIR shown is indicative; the bank\'s figure is final. '))+(notInc()?notInc()+'. ':'')+'Prices in SGD. This quotation is valid until '+(vd||'the date shown')+' and is subject to availability of the vehicle.</div>';
+  return '<div class="sheet">'+sheetHead('Quotation',[['No.',qno('HY-Q')],['Date',sd(new Date())]])+'<div class="two">'+car+cust+'</div><table><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+tiles+inc+terms+sheetFoot([['Prepared by',T('prep')],['Date',''],['Customer signature','']])+'</div>';
+}
+function fileName(){const T=v=>$(v).value.trim();return ('Hua Yang Quotation - '+(T('plate')||T('model')||'car')+' - '+(T('cust')||'customer')).replace(/[^\w\- ]+/g,'').trim()+'.pdf'}
+$('pdf').onclick=function(){savePdf(this,quoteSheet(),fileName(),$('copied'))};
+$('print').onclick=()=>{$('printHost').innerHTML=quoteSheet();const imgs=[...$('printHost').querySelectorAll('img')];Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{try{window.print()}catch(e){$('copied').textContent='Printing is blocked here. Use Download PDF.'}})};
+window.addEventListener('afterprint',()=>{$('printHost').innerHTML=''});
+
+// ---- sgcarmart fill ----
+// Works anywhere: pasted listing text is read on this device.
+// Inside Claude, a listing link can also be looked up, and text the local reader can't handle goes to Claude.
+let __sm=null,__smWeb=false;
+(async()=>{try{__sm=await window.claude?.use?.("sample")}catch(e){__sm=null}
+  if(!__sm)return;
+  try{const l=await __sm.limits();__smWeb=!!(l&&l.webSearch)}catch(e){}
+  if(__smWeb){$('scmHint').textContent='paste the listing link · or copy the whole listing page and paste it';$('scmIn').placeholder='https://www.sgcarmart.com/used_cars/info.php?ID=…   or paste the listing page text'}
+})();
+document.addEventListener('input',e=>{if(e.target&&e.target.classList)e.target.classList.remove('filled')});
+function scmMsg(t,cls,link){const m=$('scmMsg');m.className='note '+(cls||'');m.textContent=t;if(link&&/^https:\/\//.test(link)){m.appendChild(document.createTextNode(' '));const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Open listing';m.appendChild(a)}}
+function scmNum(v){const n=typeof v==='string'?parseFloat(v.replace(/[$,\s]/g,'')):v;return typeof n==='number'&&isFinite(n)&&n>0?Math.round(n):null}
+function scmDate(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(pdate(v))?v:null}
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseListing(raw){
+  const s=raw.replace(/\u00a0/g,' ');
+  const money=re=>{const m=s.match(re);return m?scmNum(m[1]):null};
+  const d={found:true,model:null,coe_renewed:false,coe_expiry:null};
+  d.price=money(/(?:^|\n|\s)Price\s*[:\n\t ]{0,6}\$\s?([\d,]+)/i);
+  d.omv=money(/\bOMV\b[^$\d\n]{0,30}\n?\s*\$\s?([\d,]+)/i);
+  d.arf=money(/(?<![A-Za-z])ARF\b[^$\d\n]{0,30}\n?\s*\$\s?([\d,]+)/);
+  d.road_tax=money(/Road\s*Tax[^$\d\n]{0,30}\n?\s*\$\s?([\d,]+)/i);
+  const r=s.match(/Reg(?:istration)?\s*Date[^\d\n]{0,30}\n?\s*(\d{1,2})[-\s\/]([A-Za-z]{3})[a-z]*[-\s\/](\d{4})/i);
+  if(r&&MON[r[2].toLowerCase()]!==undefined) d.reg_date=iso(new Date(+r[3],MON[r[2].toLowerCase()],+r[1]));
+  const c=s.match(/(?:(\d+)\s*yrs?)?\s*(?:(\d+)\s*mths?)?\s*(?:(\d+)\s*days?)?\s*COE\s*left/i);
+  if(c&&(c[1]||c[2]||c[3])&&d.reg_date){
+    const e=today();e.setFullYear(e.getFullYear()+(+c[1]||0));e.setMonth(e.getMonth()+(+c[2]||0));e.setDate(e.getDate()+(+c[3]||0));
+    const std=addYears(pdate(d.reg_date),10);
+    const old=(today()-pdate(d.reg_date))/(365.25*864e5)>=9.5; // COE can only be renewed near/after 10 years
+    if(old&&e-std>45*864e5){d.coe_renewed=true;d.coe_expiry=iso(e)}
+  }
+  const n=['price','omv','arf','road_tax','reg_date'].filter(k=>d[k]).length;
+  return n>=2?d:null;
+}
+function scmRules(){
+  return 'Today is '+iso(today())+'. Return ONLY a JSON object with these keys:\n'+
+  '{"found":boolean,"model":string|null,"price":number|null,"reg_date":"YYYY-MM-DD"|null,"omv":number|null,"arf":number|null,"road_tax":number|null,"coe_renewed":boolean,"coe_expiry":"YYYY-MM-DD"|null,"source_url":string|null}\n'+
+  'Rules: model = make and model as listed (e.g. "Honda Vezel 1.5A X"). price = listed selling price in SGD as a plain number (null if N.A.). reg_date = the listing\'s Reg Date. omv, arf = the OMV and ARF figures. road_tax = road tax per year. '+
+  'coe_renewed = true only if the listing says the COE was renewed (or the car is over 10 years old but still has COE left). coe_expiry = only when coe_renewed is true: today plus the "COE left" shown, as a date. '+
+  'Use only figures shown for this exact listing. Never guess: use null for anything not shown. Numbers without $ or commas.';
+}
+function scmApply(d){
+  let n=0;const set=(id,v)=>{if(v===null||v===undefined||v==='')return;$(id).value=v;$(id).classList.add('filled');n++};
+  set('model',typeof d.model==='string'?d.model.trim().slice(0,80):null);
+  set('price',scmNum(d.price));
+  set('reg',scmDate(d.reg_date));
+  set('omv',scmNum(d.omv));
+  set('arf',scmNum(d.arf));
+  set('rtax',scmNum(d.road_tax));
+  $('renewed').checked=d.coe_renewed===true;
+  if(d.coe_renewed===true)set('coeexp',scmDate(d.coe_expiry));
+  loanTouched=false;tenTouched=false;calc();
+  return n;
+}
+const DONE=' Check each one against the listing before you send the quote. Plate and customer are not on sgcarmart, so add them yourself.';
+$('scmGo').onclick=async()=>{
+  const raw=$('scmIn').value.trim();
+  if(!raw){scmMsg('Paste the sgcarmart listing page text first.','err');return}
+  const isLink=/^https?:\/\/\S+$/i.test(raw);
+  if(isLink&&!/sgcarmart\.com/i.test(raw)){scmMsg('That isn\'t an sgcarmart link.','err');return}
+  if(isLink&&!(__sm&&__smWeb)){scmMsg('Links can\'t be read here. Open the listing, select all (Ctrl/Cmd+A), copy, and paste the page text instead.','err');return}
+  if(!isLink){
+    const local=parseListing(raw);
+    if(local){const n=scmApply(local);scmMsg('Filled '+n+' fields (highlighted yellow). Add the make & model if it\'s empty.'+DONE,'ok');return}
+    if(!__sm){scmMsg('Couldn\'t find Price, Reg Date, OMV or ARF in that text. Copy the whole listing page and try again.','err');return}
+  }
+  const btn=$('scmGo');btn.disabled=true;const old=btn.textContent;btn.textContent=isLink?'Looking up…':'Reading…';
+  scmMsg(isLink?'Finding the listing on sgcarmart. This can take up to a minute.':'Reading the listing…');
+  try{
+    let d;
+    if(isLink){
+      const id=(raw.match(/ID=(\d+)/i)||[])[1]||'';
+      d=await __sm.json('Find this exact sgcarmart used-car listing and read its details: '+raw+(id?' (listing ID '+id+')':'')+'\nSearch the web for it. If you cannot find this exact listing, set found to false.\nPut the listing URL you used in source_url.\n'+scmRules(),{webSearch:true,modelTier:'default',cache:false});
+    }else{
+      d=await __sm.json('Below is text copied from one sgcarmart used-car listing page. Extract the car details. Set found to false if it is not a car listing.\n'+scmRules()+'\n\n---- LISTING TEXT ----\n'+raw.slice(0,15000),{modelTier:'quick',cache:false});
+    }
+    if(!d||typeof d!=='object'||d.found===false){
+      scmMsg(isLink?'Couldn\'t find that listing from the link. Open it on sgcarmart, select all, copy, and paste the page text here instead.':'Couldn\'t read car details from that text. Copy the whole listing page and try again.','err');return;
+    }
+    const n=scmApply(d);
+    if(!n){scmMsg('No details found. Try pasting the listing page text instead.','err');return}
+    scmMsg('Filled '+n+' fields (highlighted yellow).'+DONE,'ok',isLink?(typeof d.source_url==='string'?d.source_url:raw):null);
+  }catch(e){
+    const c=e&&e.code;
+    scmMsg(c==='rate_limited'?'Too many lookups. Wait a minute, then try again.':c==='not_granted'?'Lookup isn\'t allowed here. Paste the listing page text instead.':'Something went wrong. Try again, or paste the listing page text instead.','err');
+  }finally{btn.disabled=false;btn.textContent=old}
+};
+
+reset();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
